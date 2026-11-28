@@ -1,0 +1,27 @@
+# الكابستون (نسخة PHP خام): CI بسيط لمشروع PHP
+# يتحط في: .github/workflows/ci.yml
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - run: composer install --no-progress --prefer-dist
+
+      # PHPUnit dev dependency — في مشروع حقيقي بتكون في composer.json
+      - run: composer require --dev phpunit/phpunit --no-interaction --no-progress
+
+      - run: ./vendor/bin/phpunit tests

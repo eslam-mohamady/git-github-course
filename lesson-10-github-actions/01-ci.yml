@@ -1,0 +1,40 @@
+# الدرس 10: GitHub Actions — CI لمشروع Laravel
+# يتحط في: .github/workflows/ci.yml
+# بيشتغل تلقائي على كل push وكل Pull Request
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1) نزّل الكود على الجهاز الافتراضي
+      - uses: actions/checkout@v4
+
+      # 2) جهّز PHP بالإضافات المطلوبة
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, zip, redis
+
+      # 3) نزّل مكتبات المشروع
+      - run: composer install --no-progress --prefer-dist
+
+      # 4) جهّز بيئة الاختبار وولّد مفتاح التطبيق
+      - run: cp .env.example .env
+      - run: php artisan key:generate
+
+      # 5) شغّل الاختبارات — لو واحد فشل الـ job كله بيفشل ويظهر بالأحمر
+      - run: php artisan test
+
+# === الأسرار ===
+# مفتاح أو باسورد محتاجه الـ workflow؟ ممنوع يتكتب هنا
+# GitHub → Settings → Secrets and variables → Actions → New repository secret
+# وبعدين تستخدمه كده: ${{ secrets.MY_API_KEY }}

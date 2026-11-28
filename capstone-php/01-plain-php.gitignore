@@ -1,0 +1,21 @@
+# الكابستون (نسخة PHP خام): .gitignore لمشروع PHP من غير إطار عمل
+
+# الأسرار
+.env
+config/secrets.php
+
+# مكتبات Composer
+/vendor/
+
+# composer.lock: المكتبات بتتجاهله، والتطبيقات الكاملة بتسجّله
+# (المشروع ده مكتبة صغيرة، فمتجاهل. شيل السطر لو المشروع تطبيق كامل)
+composer.lock
+
+# الكاش واللوجز
+/cache/
+/logs/*.log
+*.log
+
+# النظام والمحرر
+.DS_Store
+Thumbs.db

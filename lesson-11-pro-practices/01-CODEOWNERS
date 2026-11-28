@@ -1,0 +1,23 @@
+# الدرس 11: ملف CODEOWNERS — مين مسؤول عن مراجعة إيه
+# يتحط في: .github/CODEOWNERS (من غير امتداد)
+# كل سطر: مسار الملفات وبعده المسؤولين — GitHub بيطلب مراجعتهم تلقائي
+# بدّل @your-username و@payments-lead ... بأسماء حسابات/فرق حسابك
+
+# القاعدة العامة: كل الكود لصاحب المشروع
+* @your-username
+
+# الدفع والفلوس: لازم يراجعها مسؤول الدفع شخصيًا
+/app/Services/Payments/ @payments-lead @your-username
+/routes/webhooks.php @payments-lead
+
+# إعدادات النشر والـ CI: مسؤول الـ DevOps
+/.github/ @devops-lead
+/docker/ @devops-lead
+
+# قاعدة البيانات والـ migrations: مسؤول الـ backend
+/database/migrations/ @backend-lead
+
+# === ملاحظات ===
+# السطر الأخير اللي بيطابق هو اللي بيكسب — رتّب من العام للخاص
+# اكتب أسماء المستخدمين على GitHub بالـ @ زي ما هي بالظبط
+# فعّل "Require review from Code Owners" في حماية الفرع عشان الملف يبقى إجباري

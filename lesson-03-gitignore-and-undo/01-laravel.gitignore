@@ -1,0 +1,28 @@
+# الدرس 3: ملف .gitignore لمشروع Laravel
+# بيمنع الملفات الحساسة والتقيلة من الدخول في الـ repository
+# الملف ده نفسه بيتسجل في Git عشان الفريق كله يتجاهل نفس الملفات
+
+# === أسرار ومفاتيح — أهم سطر في الملف ===
+.env
+.env.backup
+.env.production
+
+# === مجلدات ضخمة بتتنزّل بأمر — ممنوع تتخزن ===
+/vendor/
+/node_modules/
+
+# === ملفات مؤقتة وlogs ===
+/storage/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+# === ملفات النظام والمحرر ===
+.DS_Store
+Thumbs.db
+# ملفات محررك إنت (idea/ vscode/) حطها في gitignore العام على جهازك مش هنا:
+# git config --global core.excludesFile ~/.gitignore_global
+
+# === ملاحظات ===
+# النجمة للأنماط: *.log يعني كل ملفات اللوج
+# بنرفع .env.example بقيم فاضية، وكل واحد بينسخه ويحط بياناته

@@ -1,0 +1,28 @@
+# الكابستون (نسخة Laravel): .gitignore كامل للإنتاج
+
+# الأسرار — أهم سطر
+.env
+.env.backup
+.env.production
+
+# المجلدات الضخمة
+/vendor/
+/node_modules/
+
+# الكاش واللوجز والجلسات
+/storage/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*
+
+# البناء
+/public/build
+/public/hot
+/public/storage
+
+# النظام والمحرر
+.DS_Store
+Thumbs.db
+Homestead.json
+Homestead.yaml
